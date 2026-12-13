@@ -39,9 +39,15 @@ header .sp{flex:1}
 #hard{position:fixed;left:0;right:0;top:42%;transform:translateY(-50%) scaleY(0);z-index:30;background:linear-gradient(180deg,rgba(120,18,14,.96),rgba(90,12,10,.96));box-shadow:0 0 0 3px rgba(231,76,60,.35),0 12px 40px rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;gap:14px;padding:14px 10px;transition:transform .3s cubic-bezier(.2,1.3,.4,1);pointer-events:none}
 #hard.on{transform:translateY(-50%) scaleY(1);pointer-events:auto}
 #hard b{font-size:40px;line-height:.95;font-weight:900;color:#ff5a45;text-align:center;letter-spacing:1px;text-shadow:0 2px 0 #3a0705}
-#hard svg{width:78px;height:78px;flex:none}
-#hard.on svg{animation:shk .5s .25s}
-@keyframes shk{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+#hard{gap:18px!important}
+#hard svg{width:112px;height:112px;flex:none;overflow:visible}
+#hard.on #devil{animation:bob .45s ease-in-out infinite}
+#hard.on #hL{animation:rubL .22s ease-in-out infinite alternate}
+#hard.on #hR{animation:rubR .22s ease-in-out infinite alternate}
+@keyframes rubL{from{transform:translate(-3px,1px)}to{transform:translate(5px,-1px)}}
+@keyframes rubR{from{transform:translate(3px,-1px)}to{transform:translate(-5px,1px)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-3px) rotate(2deg)}}
+#hard b{text-align:left!important;font-size:44px!important}
 #lvl.hardlv{background:linear-gradient(180deg,#a3301f,#7a1f14);border-color:#e0806a}
 .lvgrid button.hardlv{border-color:#e74c3c;box-shadow:0 3px 0 #5a1d12,inset 0 0 0 2px rgba(231,76,60,.5)}
 .pc{transition:transform .22s ease}
@@ -115,7 +121,23 @@ header .sp{flex:1}
   </nav>
 </div>
 
-<div id="hard"><svg viewBox="0 0 80 80" aria-hidden="true"><defs><radialGradient id="hs" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#6a4a3a"/><stop offset=".55" stop-color="#2a1a14"/><stop offset="1" stop-color="#0c0604"/></radialGradient></defs><circle cx="40" cy="42" r="34" fill="url(#hs)" stroke="#000" stroke-width="2"/><path d="M18 30l16 7M62 30l-16 7" stroke="#ff5a45" stroke-width="5" stroke-linecap="round"/><ellipse cx="29" cy="43" rx="6" ry="5" fill="#ffb199"/><ellipse cx="51" cy="43" rx="6" ry="5" fill="#ffb199"/><circle cx="30" cy="44" r="2.6" fill="#3a0705"/><circle cx="50" cy="44" r="2.6" fill="#3a0705"/><path d="M29 60q11-7 22 0" stroke="#ff5a45" stroke-width="4" fill="none" stroke-linecap="round"/></svg><b>ZOR<br>BÖLÜM</b><svg viewBox="0 0 80 80" aria-hidden="true"><defs><radialGradient id="hs" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#6a4a3a"/><stop offset=".55" stop-color="#2a1a14"/><stop offset="1" stop-color="#0c0604"/></radialGradient></defs><circle cx="40" cy="42" r="34" fill="url(#hs)" stroke="#000" stroke-width="2"/><path d="M18 30l16 7M62 30l-16 7" stroke="#ff5a45" stroke-width="5" stroke-linecap="round"/><ellipse cx="29" cy="43" rx="6" ry="5" fill="#ffb199"/><ellipse cx="51" cy="43" rx="6" ry="5" fill="#ffb199"/><circle cx="30" cy="44" r="2.6" fill="#3a0705"/><circle cx="50" cy="44" r="2.6" fill="#3a0705"/><path d="M29 60q11-7 22 0" stroke="#ff5a45" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div>
+<div id="hard"><svg id="devil" viewBox="0 0 120 120" aria-hidden="true">
+<defs><radialGradient id="dv" cx="38%" cy="30%" r="72%"><stop offset="0" stop-color="#6a4a3a"/><stop offset=".55" stop-color="#2a1a14"/><stop offset="1" stop-color="#0c0604"/></radialGradient>
+<linearGradient id="hn" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7a1610"/><stop offset="1" stop-color="#e2483a"/></linearGradient></defs>
+<path d="M34 34 Q22 16 30 4 Q34 22 48 28Z" fill="url(#hn)" stroke="#3a0705" stroke-width="2"/>
+<path d="M86 34 Q98 16 90 4 Q86 22 72 28Z" fill="url(#hn)" stroke="#3a0705" stroke-width="2"/>
+<circle cx="60" cy="58" r="38" fill="url(#dv)" stroke="#000" stroke-width="2"/>
+<path d="M36 44 Q46 40 54 47" stroke="#e2483a" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M84 40 Q74 36 66 45" stroke="#e2483a" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M38 54 Q46 49 54 54 Q46 58 38 54Z" fill="#ffd2a8"/><path d="M66 54 Q74 49 82 54 Q74 58 66 54Z" fill="#ffd2a8"/>
+<path d="M37 52 Q46 47 55 52" stroke="#0c0604" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M65 52 Q74 47 83 52" stroke="#0c0604" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<circle cx="50" cy="54.5" r="2.4" fill="#7a1610"/><circle cx="78" cy="54.5" r="2.4" fill="#7a1610"/>
+<path d="M40 68 Q60 86 84 64 Q78 66 74 70 Q60 78 44 70Z" fill="#3a0705" stroke="#e2483a" stroke-width="2" stroke-linejoin="round"/>
+<path d="M48 71 L51 76 L54 72.5 L57 77 L60 73 L63 77 L66 72.5 L69 75.5 L72 70.5" fill="#fff4dc" stroke="#fff4dc" stroke-width="1" stroke-linejoin="round"/>
+<path d="M84 64 Q88 61 87 57" stroke="#e2483a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<g id="hL"><ellipse cx="49" cy="99" rx="16" ry="11" fill="#4a2c1e" stroke="#e2483a" stroke-width="2"/><path d="M42 97 q4-3 8 0M45 103 q4-3 8 0" stroke="#8a5a40" stroke-width="2" fill="none"/></g>
+<g id="hR"><ellipse cx="71" cy="99" rx="16" ry="11" fill="#4a2c1e" stroke="#e2483a" stroke-width="2"/><path d="M67 97 q4-3 8 0M64 103 q4-3 8 0" stroke="#8a5a40" stroke-width="2" fill="none"/></g>
+</svg><b>ZOR<br>BÖLÜM</b></div>
 
 <div id="ovWin" class="ov hidden"><div class="mod">
   <div class="plq" id="wTitle">HARİKA!</div>
@@ -327,10 +349,27 @@ function load(i){li=i;L=LEVELS[i];pieces=[];let id=0;
 }
 function setStatus(t){$('status').textContent=t||''}
 
+/* sneaky low chuckle: "hmm... heh-heh-heh-heh" */
+function sLaugh(){if(muted)return;const a=ac();if(!a)return;const t0=a.currentTime+.05;
+  const out=a.createGain();out.gain.value=.55;out.connect(a.destination);
+  const f1=a.createBiquadFilter();f1.type='bandpass';f1.frequency.value=620;f1.Q.value=4;
+  const f2=a.createBiquadFilter();f2.type='bandpass';f2.frequency.value=1150;f2.Q.value=6;
+  const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1800;
+  f1.connect(lp);f2.connect(lp);lp.connect(out);
+  function syl(t,f0,f1end,dur,vol,breath){
+    const o=a.createOscillator(),g=a.createGain();o.type='sawtooth';
+    o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1end,t+dur);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.018);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+    o.connect(g);g.connect(f1);g.connect(f2);o.start(t);o.stop(t+dur+.05);
+    if(breath){const n=a.createBufferSource(),len=Math.floor(a.sampleRate*dur),buf=a.createBuffer(1,len,a.sampleRate),d=buf.getChannelData(0);
+      for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);n.buffer=buf;const ng=a.createGain();ng.gain.value=breath;n.connect(ng);ng.connect(f2);n.start(t)}}
+  syl(t0,105,92,.42,.5,0);                       // low "hmmm"
+  const st=t0+.5;[0,1,2,3,4].forEach(k=>syl(st+k*.15,150-k*7,118-k*6,.12,.62-k*.06,.35)); // heh heh heh...
+}
 /* hard level card */
 let hardT=null;
 function showHard(){const h=$('hard');busy=true;h.classList.add('on');
-  tone(98,.55,'sine',.38);tone(49,.6,'triangle',.22);tone(92,.6,'sine',.38,.42);tone(46,.7,'triangle',.22,.42);buzz(60);
+  sLaugh();buzz(60);
   clearTimeout(hardT);hardT=setTimeout(hideHard,2000)}
 function hideHard(){clearTimeout(hardT);$('hard').classList.remove('on');busy=false}
 $('hard').addEventListener('pointerdown',hideHard);
