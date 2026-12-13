@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Fanorona Zincir</title>
+<meta name="claude:search" content="Madagaskar'ın geleneksel Fanorona oyununun yaklaşma ve uzaklaşma ile yeme kuralına dayanan tek kişilik zincir bulmacası. Oyuncu beyaz taşı çizgiler boyunca kaydırıp siyah taş sıralarını yakalar ve aynı taşla zincirleme devam ederek tahtayı temizlemeye çalışır. Ahşap görünümlü tahta ve paneller, 15 bölüm, kurallar ekranı ve ayarlar. Mantık bulmacası, soyut strateji oyunu.">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
+html,body{margin:0;height:100%;color:#fbefd6;font-family:"Trebuchet MS",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+body{background:#3a2314 linear-gradient(180deg,#4a2c18 0%,#3a2314 18%,#2e1b0f 100%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#app{max-width:520px;margin:0 auto;height:100%;display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom))}
+.wood{background:linear-gradient(180deg,#8a5530,#6b3e20);border:3px solid #a8703f;box-shadow:inset 0 2px 0 rgba(255,220,170,.25),0 4px 0 #3b2212,0 8px 16px rgba(0,0,0,.35)}
+header{display:flex;align-items:center;gap:10px}
+#lvl{border-radius:14px;padding:6px 14px;text-align:center;line-height:1.05;font-weight:800;color:#fde7b8;min-width:78px}
+#lvl small{display:block;font-size:13px;font-weight:700;opacity:.85}
+#lvl b{font-size:24px}
+header .sp{flex:1}
+#pill{border-radius:20px;padding:8px 14px;font-size:14px;font-weight:700;color:#fde7b8;display:flex;gap:12px}
+#pill b{color:#ffd45e;font-size:17px;display:inline-block}
+.dotb{display:inline-block;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#6a4a3a,#120a07);vertical-align:-1px;margin-right:4px;box-shadow:0 0 0 1px #000}
+#tip{margin:12px 0 8px;background:rgba(0,0,0,.22);border-radius:14px;padding:9px 13px;font-size:15px;line-height:1.4;color:#f3dfba;min-height:44px}
+#tip b{color:#ffd45e}
+#boardWrap{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;position:relative}
+#board{touch-action:manipulation;border-radius:20px;background:radial-gradient(circle at 30% 18%,#f0d9a6,#ddb87c 65%,#c99b5c);box-shadow:inset 0 0 0 4px #b07a40,inset 0 0 0 7px #e9c98f,0 6px 0 #5a3418,0 14px 30px rgba(0,0,0,.45)}
+#mid{height:52px;display:flex;align-items:center;justify-content:center;margin:6px 0}
+#status{text-align:center;font-size:14px;color:#f1d79c;line-height:1.3;padding:0 6px}
+#endTurn{border-radius:26px;padding:12px 28px;font-size:17px;font-weight:800;color:#fff;background:linear-gradient(180deg,#8fbf3f,#5f9128);border:3px solid #b9dc6a;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 4px 0 #3c5c17,0 8px 14px rgba(0,0,0,.35)}
+#bar{display:flex;justify-content:space-around;gap:8px}
+.rb{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:3px solid #a8703f;background:radial-gradient(circle at 40% 30%,#93603a,#6b3e20 70%);box-shadow:inset 0 2px 0 rgba(255,220,170,.3),0 4px 0 #3b2212,0 8px 14px rgba(0,0,0,.35);padding:0}
+.rb svg{width:30px;height:30px;fill:none;stroke:#fde7b8;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.rb.red{background:radial-gradient(circle at 40% 30%,#d2553f,#a3301f 70%);border-color:#e0806a}
+.rb.green{background:radial-gradient(circle at 40% 30%,#8fbf3f,#5f9128 70%);border-color:#b9dc6a}
+.hintc{animation:pulse .7s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+#endTurn.glow{animation:pulse .7s ease-in-out infinite}
+.rb.blue{background:radial-gradient(circle at 40% 30%,#3f6aa0,#24456f 70%);border-color:#6b93c4}
+.rb:active,.pb:active,#endTurn:active,.go:active{transform:translateY(2px)}
+.rb:disabled{opacity:.45}
+.hidden{display:none!important}
+.pc{transition:transform .22s ease}
+.pc .in{transition:transform .28s ease,opacity .28s ease;transform-box:fill-box;transform-origin:center}
+.pc.gone .in{transform:scale(.15);opacity:0}
+.pc.sel .ring{opacity:1}
+.ring{opacity:0;transition:opacity .15s}
+.dest,.choose{animation:pulse 1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.18);opacity:.6}}
+#banner{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;border-radius:20px;padding:14px 34px;text-align:center;z-index:5;transition:transform .35s cubic-bezier(.2,1.4,.4,1),opacity .3s}
+#banner b{display:block;font-size:34px;color:#ffd45e;letter-spacing:1px}
+#banner small{display:block;font-size:14px;color:#fde7b8;margin-top:2px}
+#banner.on{transform:translate(-50%,-50%) scale(1);opacity:1}
+.bump{animation:bump .6s}
+@keyframes bump{0%,100%{transform:scale(1)}40%{transform:scale(1.4)}}
+/* modals */
+.ov{position:fixed;inset:0;background:rgba(15,8,3,.72);display:flex;align-items:center;justify-content:center;z-index:20;padding:26px 18px}
+.mod{position:relative;width:100%;max-width:370px;border-radius:26px;padding:44px 18px 18px;background:linear-gradient(180deg,#b97a45,#8e5528);border:4px solid #d39a5e;box-shadow:inset 0 2px 0 rgba(255,230,190,.35),0 8px 0 #4a2a14,0 20px 50px rgba(0,0,0,.55);animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+.inner{background:linear-gradient(180deg,#6e3c1b,#5a2f14);border-radius:18px;padding:16px;box-shadow:inset 0 3px 8px rgba(0,0,0,.4)}
+.plq{position:absolute;left:50%;top:-24px;transform:translateX(-50%);white-space:nowrap;border-radius:18px;padding:9px 30px;font-size:24px;font-weight:800;color:#ffd45e;letter-spacing:.5px;background:linear-gradient(180deg,#8a5530,#6b3e20);border:3px solid #c48a50;box-shadow:inset 0 2px 0 rgba(255,220,170,.3),0 4px 0 #3b2212}
+.x{position:absolute;right:-12px;top:-14px;width:48px;height:48px;border-radius:50%;border:3px solid #e0806a;background:radial-gradient(circle at 40% 30%,#d2553f,#a3301f 70%);color:#fff;font-size:24px;font-weight:800;box-shadow:0 4px 0 #5a1d12}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px 12px}
+.cell{text-align:center;font-size:14px;font-weight:700;color:#f3d49a}
+.pb{width:100%;border-radius:22px;padding:11px 6px;font-size:16px;font-weight:800;color:#fff;border:3px solid #b9dc6a;background:linear-gradient(180deg,#8fbf3f,#5f9128);box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 4px 0 #3c5c17;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:5px}
+.pb.off{border-color:#e0806a;background:linear-gradient(180deg,#d2553f,#a3301f);box-shadow:inset 0 2px 0 rgba(255,255,255,.25),0 4px 0 #5a1d12}
+.pb.brn{border-color:#c48a50;background:linear-gradient(180deg,#9a6236,#73431f);box-shadow:inset 0 2px 0 rgba(255,220,170,.25),0 4px 0 #3b2212}
+.pb svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.link{display:block;margin:12px auto 0;background:none;border:0;color:#3b1f0c;font-weight:800;font-size:14px;text-decoration:underline}
+/* win */
+.emb{display:block;margin:-6px auto 4px;width:100%;max-width:300px;height:190px}
+.rays{animation:spin 14s linear infinite;transform-origin:150px 92px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.twk{animation:tw 1.4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.2}50%{opacity:1}}
+.wt{text-align:center;font-size:24px;font-weight:800;color:#f6c879;margin:2px 0 4px}
+.ws{text-align:center;font-size:14px;color:#e8c995;margin-bottom:4px}
+.row3{display:flex;align-items:center;gap:12px;margin-top:16px}
+.go{flex:1;height:58px;border-radius:30px;font-size:22px;font-weight:800;color:#fff;border:3px solid #b9dc6a;background:linear-gradient(180deg,#8fbf3f,#5f9128);box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 4px 0 #3c5c17}
+/* rules */
+.rules{max-height:62vh;overflow-y:auto;font-size:15px;line-height:1.45;color:#f6e3c0;padding-right:4px}
+.rules h4{margin:14px 0 4px;color:#ffd45e;font-size:16px}
+.rules h4:first-child{margin-top:0}
+.rules p{margin:0 0 6px}
+.rules ul{margin:0 0 6px;padding-left:20px}
+.dg{display:flex;align-items:center;justify-content:center;gap:6px;margin:6px 0 4px}
+.dg svg{height:34px}
+.dg i{font-style:normal;color:#ffd45e;font-size:20px}
+.lvgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.lvgrid button{aspect-ratio:1;border-radius:14px;font-size:18px;font-weight:800;color:#fde7b8;border:3px solid #a8703f;background:linear-gradient(180deg,#8a5530,#6b3e20);box-shadow:0 3px 0 #3b2212;padding:0}
+.lvgrid button.done{background:linear-gradient(180deg,#8fbf3f,#5f9128);border-color:#b9dc6a;color:#fff;box-shadow:0 3px 0 #3c5c17}
+.lvgrid button.cur{outline:3px solid #ffd45e;outline-offset:1px}
+.about{font-size:15px;line-height:1.5;color:#f6e3c0}
+.about p{margin:0 0 8px}
+</style></head>
+<body>
+<div id="app">
+  <header>
+    <div id="lvl" class="wood"><small>Bölüm</small><b id="lvN">1</b></div>
+    <div class="sp"></div>
+    <div id="pill" class="wood"></div>
+  </header>
+  <div id="tip"></div>
+  <div id="boardWrap"><svg id="board"></svg><div id="banner" class="wood"></div></div>
+  <div id="mid"><div id="status"></div><button id="endTurn" class="hidden">Turu bitir ✓</button></div>
+  <nav id="bar">
+    <button class="rb red" id="bBack" aria-label="Bölümler"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
+    <button class="rb" id="bSet" aria-label="Ayarlar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></button>
+    <button class="rb blue" id="bUndo" aria-label="Geri al"><svg viewBox="0 0 24 24"><path d="M9 7H5V3"/><path d="M5.5 7.5A8 8 0 1 1 4.6 14"/></svg></button>
+    <button class="rb" id="bReset" aria-label="Tekrar"><svg viewBox="0 0 24 24"><path d="M20 8a8.5 8.5 0 0 0-15-2M4 16a8.5 8.5 0 0 0 15 2"/><path d="M5 2.5V6.5h4M19 21.5v-4h-4"/></svg></button>
+    <button class="rb green" id="bHint" aria-label="İpucu"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21.5h4"/><path d="M12 2.5a6.5 6.5 0 0 0-3.8 11.8c.6.5.8 1.1.8 1.7h6c0-.6.2-1.2.8-1.7A6.5 6.5 0 0 0 12 2.5z"/></svg></button>
+  </nav>
+</div>
+
+<div id="ovWin" class="ov hidden"><div class="mod">
+  <div class="plq" id="wTitle">HARİKA!</div>
+  <div class="inner">
+    <svg class="emb" viewBox="0 0 300 190" aria-hidden="true">
+      <defs>
+        <radialGradient id="eg" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#f5c542"/><stop offset="1" stop-color="#c98a14"/></radialGradient>
+        <radialGradient id="rg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6c4" stop-opacity=".95"/><stop offset="1" stop-color="#fff6c4" stop-opacity="0"/></radialGradient>
+      </defs>
+      <g class="rays"><g fill="url(#rg)">
+        <path d="M150 92 L138 0 L162 0Z"/><path d="M150 92 L138 184 L162 184Z"/><path d="M150 92 L60 80 L60 104Z"/><path d="M150 92 L240 80 L240 104Z"/>
+        <path d="M150 92 L78 22 L94 8Z"/><path d="M150 92 L222 162 L206 176Z"/><path d="M150 92 L206 8 L222 22Z"/><path d="M150 92 L94 176 L78 162Z"/></g></g>
+      <path d="M30 104 L92 92 L92 132 L30 140 L44 122Z" fill="#9a3b22"/><path d="M270 104 L208 92 L208 132 L270 140 L256 122Z" fill="#9a3b22"/>
+      <path d="M70 96 Q150 76 230 96 L230 128 Q150 108 70 128Z" fill="#c8513a"/>
+      <path d="M70 96 Q150 76 230 96" stroke="#e98a6e" stroke-width="3" fill="none"/>
+      <circle cx="150" cy="92" r="56" fill="#8a5a12"/>
+      <circle cx="150" cy="88" r="54" fill="url(#eg)" stroke="#a86d10" stroke-width="3"/>
+      <g stroke="#a86d10" stroke-width="3.5" stroke-linecap="round" opacity=".75">
+        <path d="M118 88H182M150 56V120M127 65L173 111M173 65L127 111"/></g>
+      <circle cx="150" cy="88" r="11" fill="#fff8de" stroke="#a86d10" stroke-width="3"/>
+      <g fill="#ffe27a"><circle class="twk" cx="70" cy="40" r="4"/><circle class="twk" cx="232" cy="36" r="5" style="animation-delay:.5s"/><circle class="twk" cx="250" cy="150" r="3.5" style="animation-delay:.9s"/><circle class="twk" cx="52" cy="158" r="4" style="animation-delay:.3s"/></g>
+    </svg>
+    <div class="wt" id="wText">Bölüm 1 tamamlandı!</div>
+    <div class="ws" id="wSub"></div>
+  </div>
+  <div class="row3">
+    <button class="rb" id="wHome" aria-label="Bölümler"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></button>
+    <button class="go" id="wNext">Devam</button>
+    <button class="rb" id="wAgain" aria-label="Tekrar"><svg viewBox="0 0 24 24"><path d="M20 8a8.5 8.5 0 0 0-15-2M4 16a8.5 8.5 0 0 0 15 2"/><path d="M5 2.5V6.5h4M19 21.5v-4h-4"/></svg></button>
+  </div>
+</div></div>
+
+<div id="ovFail" class="ov hidden"><div class="mod">
+  <div class="plq">OLMADI</div>
+  <div class="inner"><div class="wt" style="margin-top:6px">Tur hakkın bitti</div><div class="ws" id="fSub"></div></div>
+  <div class="row3">
+    <button class="rb blue" id="fUndo" aria-label="Geri al"><svg viewBox="0 0 24 24"><path d="M9 7H5V3"/><path d="M5.5 7.5A8 8 0 1 1 4.6 14"/></svg></button>
+    <button class="go" id="fAgain">Tekrar dene</button>
+    <button class="rb" id="fHome" aria-label="Bölümler"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></button>
+  </div>
+</div></div>
+
+<div id="ovSet" class="ov hidden"><div class="mod">
+  <div class="plq">Ayarlar</div><button class="x" data-close>✕</button>
+  <div class="inner">
+    <div class="grid2">
+      <div class="cell"><button class="pb" id="sSound"></button>Ses</div>
+      <div class="cell"><button class="pb" id="sVib"></button>Titreşim</div>
+      <div class="cell"><button class="pb brn" id="sRules"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg></button>Kurallar</div>
+      <div class="cell"><button class="pb brn" id="sLevels"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></button>Bölümler</div>
+    </div>
+    <button class="pb brn" id="sAbout" style="margin-top:8px;font-size:18px">Hakkında</button>
+  </div>
+  <button class="link" id="sResetProg">İlerlemeyi sıfırla</button>
+</div></div>
+
+<div id="ovConfirm" class="ov hidden"><div class="mod">
+  <div class="plq">Emin misin?</div>
+  <div class="inner"><div class="ws" style="font-size:15px">Bitirdiğin bütün bölümler silinecek ve oyun 1. bölümden başlayacak.</div></div>
+  <div class="row3"><button class="go" id="cNo" style="background:linear-gradient(180deg,#9a6236,#73431f);border-color:#c48a50;box-shadow:0 4px 0 #3b2212">Vazgeç</button><button class="go" id="cYes" style="background:linear-gradient(180deg,#d2553f,#a3301f);border-color:#e0806a;box-shadow:0 4px 0 #5a1d12">Sıfırla</button></div>
+</div></div>
+
+<div id="ovRules" class="ov hidden"><div class="mod">
+  <div class="plq">Kurallar</div><button class="x" data-close>✕</button>
+  <div class="inner rules">
+    <h4>Amaç</h4>
+    <p>Tahtadaki <b>bütün siyah taşları</b>, bölümün verdiği tur sayısı içinde al. Siyahlar hiç hareket etmez. Bu bir bulmacadır.</p>
+    <h4>1. Hareket</h4>
+    <p>Bir beyaz taşa dokun, sonra gideceği noktaya dokun. Taş, çizgi boyunca <b>bir adım</b> ilerler ve boş bir noktaya gider. Çapraz çizgiler her noktadan çıkmaz: Tahtada çizgi yoksa o yöne gidilemez.</p>
+    <h4>2. Yaklaşarak yeme</h4>
+    <p>Taşını bir siyaha doğru kaydır. Durduğun noktanın hemen önünde siyah varsa düşer.</p>
+    <div class="dg" data-d="W.BB|.WXX"></div>
+    <h4>3. Uzaklaşarak yeme</h4>
+    <p>Yanındaki siyahtan ters yöne kaydır. Arkanda kalan siyah düşer.</p>
+    <div class="dg" data-d=".WBB|W.XX"></div>
+    <h4>4. Sıra halinde düşme</h4>
+    <p>Düşen siyahın arkasında <b>aynı hatta</b> dizili siyahlar da düşer. Araya boşluk ya da beyaz taş girerse sıra orada biter.</p>
+    <h4>5. İki seçenek</h4>
+    <p>Bir hamle hem önündeki hem arkandaki siyahı tehdit ediyorsa ikisini birden alamazsın. Kırmızı işaretli gruplardan almak istediğine dokun.</p>
+    <h4>6. Zincir</h4>
+    <p>Taş aldıysan <b>aynı taşla</b> devam edebilirsin:</p>
+    <ul><li>Zincirdeki her hamle taş almalı.</li><li>Aynı yöne arka arkaya gidemezsin.</li><li>Bu tur geçtiğin noktalara dönemezsin (kırmızı iz).</li></ul>
+    <p>Hamle kalmayınca ya da <b>Turu bitir</b>'e basınca tur biter.</p>
+    <h4>7. Turlar</h4>
+    <p>Bir turda yalnızca ilk oynattığın taş hareket eder. Taş almayan bir hamle turu hemen bitirir. Yeni turda istediğin beyazı seçebilirsin.</p>
+    <h4>İşaretler</h4>
+    <ul><li><b>Altın nokta:</b> taş aldıran hamle.</li><li><b>Kahverengi nokta:</b> taş almayan hamle.</li><li><b>Kırmızı iz:</b> bu tur geçtiğin yol.</li><li><b>Yeşil ampul:</b> takılırsan bir sonraki doğru adımı mavi halkayla gösterir.</li></ul>
+  </div>
+  <div class="row3"><button class="go" data-close>Anladım</button></div>
+</div></div>
+
+<div id="ovLevels" class="ov hidden"><div class="mod">
+  <div class="plq">Bölümler</div><button class="x" data-close>✕</button>
+  <div class="inner"><div class="lvgrid" id="lvgrid"></div></div>
+</div></div>
+
+<div id="ovAbout" class="ov hidden"><div class="mod">
+  <div class="plq">Hakkında</div><button class="x" data-close>✕</button>
+  <div class="inner about">
+    <p><b>Fanorona</b>, Madagaskar'ın yüzyıllardır oynanan geleneksel strateji oyunudur. Taşlar zıplayarak değil, yaklaşarak ya da uzaklaşarak sıra sıra yenir.</p>
+    <p>Bu oyun, Fanorona'nın yeme kuralını tek kişilik bir zincir bulmacasına dönüştürür.</p>
+    <p style="opacity:.7;font-size:13px;margin:0">Deneme sürümü · 15 bölüm</p>
+  </div>
+</div></div>
+
+<script>
+{
+// Fanorona puzzle engine (shared by generator and game)
+const DIRS=[[0,-1],[1,0],[0,1],[-1,0],[1,-1],[1,1],[-1,1],[-1,-1]];
+function inb(W,H,x,y){return x>=0&&y>=0&&x<W&&y<H}
+function lineFrom(W,H,cells,x,y,dx,dy,color){const out=[];while(inb(W,H,x,y)&&cells[y*W+x]===color){out.push(y*W+x);x+=dx;y+=dy;}return out;}
+// ctx: null for first move of a turn, or {visited:Set,lastDir}
+function options(W,H,cells,from,ctx){
+  const fx=from%W,fy=(from/W)|0,res=[];
+  for(let k=0;k<8;k++){const dx=DIRS[k][0],dy=DIRS[k][1];
+    if(dx&&dy&&((fx+fy)%2))continue;
+    const tx=fx+dx,ty=fy+dy;if(!inb(W,H,tx,ty))continue;const to=ty*W+tx;
+    if(cells[to]!==0)continue;
+    if(ctx&&(ctx.visited.has(to)||ctx.lastDir===k))continue;
+    const app=lineFrom(W,H,cells,tx+dx,ty+dy,dx,dy,2);
+    const wd=lineFrom(W,H,cells,fx-dx,fy-dy,-dx,-dy,2);
+    if(ctx&&!app.length&&!wd.length)continue;
+    res.push({to,dir:k,app,wd});}
+  return res;}
+function applyMove(cells,from,to,caps){const c=cells.slice();c[to]=c[from];c[from]=0;for(const i of caps)c[i]=0;return c;}
+function blacks(cells){let n=0;for(const v of cells)if(v===2)n++;return n;}
+// enumerate all turn outcomes; cb(cells,path) ; path items [from,to,choice]
+function turnOutcomes(W,H,cells,cb){
+  function rec(c,pos,visited,lastDir,path){
+    cb(c,path);
+    for(const o of options(W,H,c,pos,{visited,lastDir}))
+      for(const ch of ['app','wd'])if(o[ch].length){
+        const v=new Set(visited);v.add(o.to);
+        rec(applyMove(c,pos,o.to,o[ch]),o.to,v,o.dir,path.concat([[pos,o.to,ch]]));}
+  }
+  for(let p=0;p<cells.length;p++)if(cells[p]===1)
+    for(const o of options(W,H,cells,p,null)){
+      if(!o.app.length&&!o.wd.length){cb(applyMove(cells,p,o.to,[]),[[p,o.to,null]]);continue;}
+      for(const ch of ['app','wd'])if(o[ch].length)
+        rec(applyMove(cells,p,o.to,o[ch]),o.to,new Set([p,o.to]),o.dir,[[p,o.to,ch]]);
+    }
+}
+// min turns (<=maxT) to clear all blacks; returns {turns,sol,count1}
+function solve(W,H,cells,maxT){
+  let frontier=[{c:cells,sol:[]}];const seen=new Set([cells.join('')]);
+  for(let t=1;t<=maxT;t++){const next=[];let found=null,count=0;
+    for(const s of frontier){
+      turnOutcomes(W,H,s.c,(c,path)=>{
+        if(blacks(c)===0){count++;if(!found)found=s.sol.concat([path]);return;}
+        if(t<maxT){const k=c.join('');if(!seen.has(k)){seen.add(k);next.push({c,sol:s.sol.concat([path])});}}
+      });}
+    if(found)return{turns:t,sol:found,count};
+    frontier=next;}
+  return null;}
+
+
+const LEVELS=[{"W":5,"H":5,"w":[22],"b":[7,12],"turns":1,"sol":[[[22,17,"app"]]]},{"W":5,"H":5,"w":[12],"b":[17,22],"turns":1,"sol":[[[12,7,"wd"]]]},{"W":5,"H":5,"w":[20],"b":[10,17,18],"turns":1,"sol":[[[20,15,"app"],[15,16,"app"]]]},{"W":5,"H":5,"w":[17],"b":[7,18,22],"turns":1,"sol":[[[17,12,"wd"],[12,6,"wd"],[6,5,"wd"]]]},{"W":5,"H":5,"w":[1,12],"b":[2,11,20],"turns":1,"sol":[[[1,6,"app"],[6,10,"wd"],[10,15,"app"]]]},{"W":5,"H":5,"w":[4,14,16],"b":[2,5,6,13],"turns":1,"sol":[[[4,3,"app"],[3,8,"app"],[8,7,"app"]]]},{"W":5,"H":9,"w":[32,43],"b":[34,35,36,44],"turns":1,"sol":[[[43,42,"wd"],[42,38,"app"],[38,37,"app"]]]},{"W":5,"H":9,"w":[12,21,38],"b":[3,4,11,14,18,24],"turns":1,"sol":[[[12,6,"wd"],[6,1,"wd"],[1,2,"app"],[2,8,"app"]]]},{"W":5,"H":9,"w":[17,30],"b":[6,7,8,11,22],"turns":1,"sol":[[[17,12,"app"],[12,16,"wd"],[16,21,"wd"],[21,20,"wd"]]]},{"W":5,"H":9,"w":[9,20,40],"b":[10,13,15,21,27,28,30],"turns":1,"sol":[[[20,25,"wd"],[25,26,"app"],[26,22,"wd"],[22,23,"wd"],[23,18,"app"]]]},{"W":5,"H":9,"w":[1,20,21,24],"b":[7,11,12,14,15,18,36,41],"turns":1,"sol":[[[21,16,"app"],[16,17,"wd"],[17,22,"wd"],[22,26,"wd"],[26,31,"app"]]]},{"W":5,"H":9,"w":[6,20,21,31],"b":[7,8,10,12,15,16,27,28,30],"turns":1,"sol":[[[20,25,"wd"],[25,26,"app"],[26,22,"wd"],[22,17,"app"],[17,18,"wd"],[18,13,"app"]]]},{"W":5,"H":9,"w":[12,19,20],"b":[5,8,10,17,22,24,26,31],"turns":2,"sol":[[[12,18,"app"]],[[20,21,"app"],[21,16,"wd"],[16,12,"app"],[12,7,"wd"],[7,6,"app"],[6,2,"wd"]]]},{"W":5,"H":9,"w":[1,8,20,41],"b":[4,16,18,21,27,32,35,38,40,42],"turns":2,"sol":[[[8,12,"wd"],[12,6,"wd"],[6,11,"app"]],[[20,26,"app"],[26,25,"wd"],[25,30,"app"],[30,36,"app"]]]},{"W":5,"H":9,"w":[8,10,23,42],"b":[0,2,6,16,17,22,24,26,27,29,34,36,39,40],"turns":2,"sol":[[[42,38,"app"],[38,37,"wd"],[37,32,"app"],[32,28,"wd"],[28,22,"app"],[22,18,"wd"],[18,12,"app"]],[[8,14,"wd"],[14,19,"app"]]]}];
+const TIPS={
+1:"Beyaz taşını siyaha doğru bir adım <b>yaklaştır</b>. O hatta dizili siyahlar düşer.",
+2:"Bu kez siyahtan <b>uzaklaş</b>: Arkanda kalan sıra düşer.",
+3:"Taş aldıktan sonra aynı taşla devam et: <b>Zincir!</b> Aynı yöne arka arkaya gidemezsin.",
+4:"Bir hamle iki sırayı birden tehdit ediyorsa hangisini alacağını <b>sen seçersin</b>.",
+5:"Çapraz çizgiler yalnızca bazı noktalardan çıkar. Çizgileri takip et.",
+6:"Diğer beyazlar yol kesebilir. Tüm siyahları <b>tek turda</b> al.",
+7:"Büyük tahta! Kural aynı: Tek turda tahtayı temizle.",
+13:"Artık <b>2 tur</b> hakkın var. İlk turu iyi düşün.",
+};
+const $=id=>document.getElementById(id);
+const svg=$('board');const NS='http://www.w3.org/2000/svg';
+let li=0,L,pieces,turnsLeft,chain,sel,pending,hist,busy=false,steps,turnCaps,hintOn=null;
+let progress={};try{progress=JSON.parse(localStorage.getItem('fz_prog')||'{}')}catch(e){}
+let muted=false,vib=true;try{muted=localStorage.getItem('fz_mute')==='1';vib=localStorage.getItem('fz_vib')!=='0'}catch(e){}
+function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function save(){store('fz_prog',JSON.stringify(progress))}
+
+/* sound */
+let AC=null;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+function tone(f,d,type,v,delay){if(muted)return;const a=ac();if(!a)return;const t=a.currentTime+(delay||0);
+  const o=a.createOscillator(),g=a.createGain();o.type=type||'triangle';o.frequency.setValueAtTime(f,t);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v||.18,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);
+  o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.05);}
+const buzz=ms=>{if(vib&&navigator.vibrate)try{navigator.vibrate(ms)}catch(e){}};
+const sTap=()=>tone(520,.08,'sine',.08);
+const sMove=()=>tone(240,.12,'sine',.12);
+const sCap=i=>{const f=392*Math.pow(2,(Math.min(i,14)*2)/12);tone(f,.22,'triangle',.16);tone(f*2,.12,'sine',.05);buzz(18)};
+const sWin=()=>[523,659,784,1047].forEach((f,i)=>tone(f,.35,'triangle',.15,i*.09));
+const sFail=()=>{tone(220,.3,'sawtooth',.06);tone(165,.4,'sawtooth',.06,.15)};
+const sBad=()=>tone(150,.12,'square',.04);
+
+/* state */
+function cellsOf(){const c=new Array(L.W*L.H).fill(0);for(const p of pieces)if(p.alive)c[p.pos]=p.color;return c}
+function snap(){return JSON.stringify({pieces,turnsLeft,chain,sel,pending,steps,turnCaps})}
+function restore(s){const o=JSON.parse(s);pieces=o.pieces;turnsLeft=o.turnsLeft;chain=o.chain;sel=o.sel;pending=o.pending;steps=o.steps;turnCaps=o.turnCaps}
+function closeAll(){document.querySelectorAll('.ov').forEach(o=>o.classList.add('hidden'))}
+function load(i){li=i;L=LEVELS[i];pieces=[];let id=0;
+  L.w.forEach(p=>pieces.push({id:id++,pos:p,color:1,alive:true}));
+  L.b.forEach(p=>pieces.push({id:id++,pos:p,color:2,alive:true}));
+  turnsLeft=L.turns;chain=null;sel=null;pending=null;hist=[];steps=[];turnCaps=0;busy=false;hintOn=null;
+  $('lvN').textContent=i+1;
+  $('tip').innerHTML=TIPS[i+1]||('Tüm siyahları <b>'+(L.turns===1?'tek turda':L.turns+' turda')+'</b> al.');
+  closeAll();$('banner').classList.remove('on');
+  build();render();setStatus(i===0?'Beyaz taşa dokun, sonra gideceği noktaya.':'');
+}
+function setStatus(t){$('status').textContent=t||''}
+
+/* drawing */
+let S,pad;
+function P(i){return[pad+(i%L.W)*S,pad+((i/L.W)|0)*S]}
+function el(n,a,parent){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(parent)parent.appendChild(e);return e}
+let gTrail,gMarks,gPieces,pieceEls={};
+function build(){
+  const wrap=$('boardWrap').getBoundingClientRect();
+  S=Math.floor(Math.min((wrap.width-4)/L.W,(wrap.height-4)/L.H,92));pad=S/2;
+  svg.setAttribute('width',S*L.W);svg.setAttribute('height',S*L.H);svg.setAttribute('viewBox',`0 0 ${S*L.W} ${S*L.H}`);
+  svg.innerHTML='';
+  const defs=el('defs',{},svg);
+  defs.innerHTML=`<radialGradient id="gw" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fffdf6"/><stop offset=".6" stop-color="#efe3c8"/><stop offset="1" stop-color="#bfa77c"/></radialGradient>
+  <radialGradient id="gb" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#6a4a3a"/><stop offset=".55" stop-color="#2a1a14"/><stop offset="1" stop-color="#120a07"/></radialGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="${S*.04}" stdDeviation="${S*.04}" flood-opacity=".45"/></filter>`;
+  const gLines=el('g',{stroke:'#6b4a28','stroke-width':Math.max(1.5,S*.035),'stroke-linecap':'round',opacity:.85},svg);
+  const W=L.W,H=L.H;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x,[px,py]=P(i);
+    const ln=(j)=>{const[qx,qy]=P(j);el('line',{x1:px,y1:py,x2:qx,y2:qy},gLines)};
+    if(x<W-1)ln(i+1);if(y<H-1)ln(i+W);
+    if((x+y)%2===0&&y<H-1){if(x<W-1)ln(i+W+1);if(x>0)ln(i+W-1);}}
+  const gDots=el('g',{fill:'#6b4a28'},svg);
+  for(let i=0;i<W*H;i++){const[px,py]=P(i);el('circle',{cx:px,cy:py,r:S*.06},gDots)}
+  gTrail=el('g',{},svg);gPieces=el('g',{},svg);gMarks=el('g',{},svg);pieceEls={};
+  for(const p of pieces){const g=el('g',{class:'pc'},gPieces);const inn=el('g',{class:'in'},g);
+    el('circle',{class:'ring',r:S*.43,fill:'none',stroke:'#f6d77a','stroke-width':S*.06},inn);
+    el('circle',{r:S*.34,fill:p.color===1?'url(#gw)':'url(#gb)',filter:'url(#sh)',stroke:p.color===1?'#a68a5a':'#000','stroke-width':S*.02},inn);
+    if(p.color===1)el('circle',{r:S*.16,fill:'none',stroke:'#c9b48a','stroke-width':S*.025,opacity:.8},inn);
+    pieceEls[p.id]=g;}
+  render(true);
+}
+function xMark(i){const[x,y]=P(i);const g=el('g',{class:'choose'},gMarks);
+  el('circle',{cx:x,cy:y,r:S*.42,fill:'rgba(192,57,43,.25)',stroke:'#e74c3c','stroke-width':S*.06},g);
+  const d=S*.16;el('path',{d:`M${x-d},${y-d}L${x+d},${y+d}M${x+d},${y-d}L${x-d},${y+d}`,stroke:'#fff','stroke-width':S*.07,'stroke-linecap':'round'},g)}
+function render(instant){
+  for(const p of pieces){const g=pieceEls[p.id];if(!g)continue;const[x,y]=P(p.pos);
+    if(instant)g.style.transition='none';g.style.transform=`translate(${x}px,${y}px)`;
+    if(instant){g.getBoundingClientRect();g.style.transition='';}
+    g.classList.toggle('gone',!p.alive);
+    if(instant&&p.alive){const inn=g.firstChild;inn.style.transition='none';g.getBoundingClientRect();inn.style.transition='';}
+    g.classList.toggle('sel',p.alive&&p.color===1&&(chain?p.pos===chain.pos:p.pos===sel));}
+  gTrail.innerHTML='';gMarks.innerHTML='';
+  if(chain&&chain.trail.length>1){
+    el('polyline',{points:chain.trail.map(i=>P(i).join(',')).join(' '),fill:'none',stroke:'#c0392b','stroke-width':S*.07,'stroke-linecap':'round','stroke-linejoin':'round',opacity:.55},gTrail);
+    for(const i of chain.trail.slice(0,-1)){const[x,y]=P(i);el('circle',{cx:x,cy:y,r:S*.12,fill:'#c0392b',opacity:.5},gTrail)}}
+  const c=cellsOf();
+  if(pending){for(const ch of['app','wd'])for(const i of pending.o[ch])xMark(i)}
+  else{const from=chain?chain.pos:sel;
+    if(from!=null){for(const o of curOptions(c,from)){const[x,y]=P(o.to);const cap=o.app.length||o.wd.length;
+      el('circle',{class:cap?'dest':'',cx:x,cy:y,r:cap?S*.16:S*.11,fill:cap?'#d4a017':'#7a5a34',stroke:cap?'#fff3c4':'none','stroke-width':S*.03,opacity:cap?.95:.6},gMarks)}}}
+  if(hintOn){for(const i of hintOn){const[x,y]=P(i);el('circle',{class:'hintc',cx:x,cy:y,r:S*.46,fill:'none',stroke:'#3fc1c9','stroke-width':S*.07},gMarks)}}
+  $('pill').innerHTML=`<span>Tur <b id="tn">${L.turns-turnsLeft+(turnsLeft>0?1:0)}</b>/${L.turns}</span><span><i class="dotb"></i><b>${c.filter(v=>v===2).length}</b></span>`;
+  const showEnd=!!chain&&!pending;
+  $('endTurn').classList.toggle('hidden',!showEnd);$('status').classList.toggle('hidden',showEnd);
+}
+function curOptions(c,from){return options(L.W,L.H,c,from,chain?{visited:new Set(chain.visited),lastDir:chain.lastDir}:null)}
+function banner(t,sub){const b=$('banner');b.innerHTML=`<b>${t}</b>`+(sub?`<small>${sub}</small>`:'');b.classList.add('on');setTimeout(()=>b.classList.remove('on'),1500)}
+
+/* input */
+svg.addEventListener('pointerdown',e=>{if(busy)return;ac();
+  const r=svg.getBoundingClientRect();const x=Math.round((e.clientX-r.left-pad)/S),y=Math.round((e.clientY-r.top-pad)/S);
+  if(x<0||y<0||x>=L.W||y>=L.H)return;tap(y*L.W+x)});
+function whyNot(from,i){
+  const fx=from%L.W,fy=(from/L.W)|0,tx=i%L.W,ty=(i/L.W)|0,dx=tx-fx,dy=ty-fy;
+  if(Math.abs(dx)>1||Math.abs(dy)>1||(dx===0&&dy===0))return null;
+  if(dx&&dy&&(fx+fy)%2)return'Bu noktadan çapraz çizgi yok.';
+  const c=cellsOf();if(c[i]!==0)return'Orası dolu.';
+  if(chain.visited.includes(i))return'Bu tur buradan zaten geçtin. Geri dönemezsin.';
+  const k=DIRS.findIndex(d=>d[0]===dx&&d[1]===dy);if(k===chain.lastDir)return'Aynı yöne arka arkaya gidemezsin.';
+  return'Zincirde her hamle taş almalı. Bu hamle taş almıyor.'}
+function tap(i){
+  hintOn=null;$('endTurn').classList.remove('glow');const c=cellsOf();
+  if(pending){const ch=pending.o.app.includes(i)?'app':pending.o.wd.includes(i)?'wd':null;
+    if(!ch){sBad();setStatus('Kırmızı işaretli siyahlardan birine dokun.');return}
+    steps[steps.length-1][2]=ch;const caps=pending.o[ch];pending=null;capture(caps);return}
+  if(chain){const o=curOptions(c,chain.pos).find(o=>o.to===i);
+    if(o){hist.push(snap());doMove(chain.pos,o)}
+    else{sBad();setStatus(whyNot(chain.pos,i)||'Zincirde aynı taşla devam etmelisin ya da turu bitir.');$('endTurn').classList.add('hidden');$('status').classList.remove('hidden');setTimeout(()=>{if(chain&&!pending){$('endTurn').classList.remove('hidden');$('status').classList.add('hidden')}},1800)}return}
+  if(c[i]===1){sel=(sel===i?null:i);sTap();render();setStatus(sel!=null?'Altın noktalar taş aldıran hamleler.':'');return}
+  if(sel!=null){const o=curOptions(c,sel).find(o=>o.to===i);
+    if(o){hist.push(snap());doMove(sel,o);return}}
+  sel=null;render();
+}
+function doMove(from,o){
+  const p=pieces.find(p=>p.alive&&p.pos===from);p.pos=o.to;sMove();
+  const first=!chain;
+  if(!o.app.length&&!o.wd.length){steps.push([from,o.to,null]);sel=null;render();busy=true;setTimeout(()=>{busy=false;endTurn('Taş almayan hamle turu bitirdi.')},260);return}
+  chain={pos:o.to,visited:first?[from,o.to]:chain.visited.concat(o.to),lastDir:o.dir,trail:(first?[from]:chain.trail).concat(o.to)};
+  sel=null;steps.push([from,o.to,o.app.length&&!o.wd.length?'app':(!o.app.length?'wd':null)]);
+  if(o.app.length&&o.wd.length){pending={o};render();setStatus('İki sıra birden tehdit altında! Hangisini alacağına dokun.');return}
+  busy=true;setTimeout(()=>capture(o.app.length?o.app:o.wd),200);render();
+}
+function capture(list){busy=true;
+  list.forEach((pos,k)=>{const p=pieces.find(p=>p.alive&&p.pos===pos);
+    setTimeout(()=>{p.alive=false;sCap(turnCaps);turnCaps++;render()},k*110)});
+  setTimeout(()=>{busy=false;afterCapture()},list.length*110+260);
+}
+function afterCapture(){
+  const c=cellsOf();
+  if(c.indexOf(2)<0){win();return}
+  if(!curOptions(c,chain.pos).length){endTurn('Zincir koptu: taş aldıran hamle kalmadı.');return}
+  setStatus('');render();
+}
+function endTurn(reason){
+  turnsLeft--;chain=null;sel=null;pending=null;steps=[];turnCaps=0;
+  const c=cellsOf();if(c.indexOf(2)<0){win();return}
+  if(turnsLeft<=0){render();setStatus(reason||'');busy=true;setTimeout(()=>{busy=false;fail(reason)},600);return}
+  render();const t=L.turns-turnsLeft+1;
+  banner(t+'. TUR',(reason?reason+' ':'')+'Yeni bir taş seçebilirsin.');
+  [523,784].forEach((f,i)=>tone(f,.25,'triangle',.13,i*.12));
+  const tn=$('tn');if(tn)tn.classList.add('bump');
+  setStatus(`${t}. tur başladı. İstediğin beyazla yeni zincir kurabilirsin.`);
+}
+const WT=['HARİKA!','BRAVO!','MÜKEMMEL!','ÇOK İYİ!'];
+function win(){busy=false;chain=null;render();sWin();buzz(40);progress[li]=1;save();
+  $('wTitle').textContent=WT[li%WT.length];
+  $('wText').textContent=`Bölüm ${li+1} tamamlandı!`;
+  const n=L.b.length;
+  $('wSub').textContent=li===LEVELS.length-1?'Deneme sürümündeki bütün bölümleri bitirdin!':(L.turns===1?`${n} siyahın hepsi tek turda.`:`${n} siyahın hepsi ${L.turns} turda.`);
+  $('wNext').textContent=li<LEVELS.length-1?'Devam':'Baştan oyna';
+  setTimeout(()=>$('ovWin').classList.remove('hidden'),350)}
+function fail(reason){sFail();const n=cellsOf().filter(v=>v===2).length;
+  $('fSub').textContent=`${n} siyah taş kaldı.`+(reason?' '+reason:'');$('ovFail').classList.remove('hidden')}
+function undo(){if(busy||!hist.length){sBad();return}restore(hist.pop());hintOn=null;render(true);setStatus('Geri alındı.')}
+
+/* hint: next correct step from the current position */
+function ctxOf(ch){return ch?{visited:new Set(ch.visited),lastDir:ch.lastDir}:null}
+function planChain(c,ctx,pos,tAfter){
+  if(blacks(c)===0)return[];
+  for(const o of options(L.W,L.H,c,pos,ctx))for(const ch of['app','wd'])if(o[ch].length){
+    const v=new Set(ctx.visited);v.add(o.to);
+    const sub=planChain(applyMove(c,pos,o.to,o[ch]),{visited:v,lastDir:o.dir},o.to,tAfter);
+    if(sub)return[[pos,o.to,ch]].concat(sub);}
+  if(tAfter>0&&solve(L.W,L.H,c,tAfter))return['END'];
+  return null}
+function currentPlan(){const c=cellsOf();
+  if(pending){for(const ch of['app','wd'])if(pending.o[ch].length){const c2=c.slice();for(const i of pending.o[ch])c2[i]=0;
+      const sub=planChain(c2,ctxOf(chain),chain.pos,turnsLeft-1);if(sub)return[['choose',ch]].concat(sub)}return null}
+  if(chain)return planChain(c,ctxOf(chain),chain.pos,turnsLeft-1);
+  const s=solve(L.W,L.H,c,turnsLeft);return s?s.sol[0]:null}
+function hint(){if(busy)return;const plan=currentPlan();
+  if(!plan){sBad();setStatus('Bu durumdan çözüm yok. Geri al ya da baştan başla.');$('endTurn').classList.add('hidden');$('status').classList.remove('hidden');return}
+  const nx=plan[0];
+  if(nx==='END'){$('endTurn').classList.add('glow');return}
+  if(nx[0]==='choose'){hintOn=[pending.o[nx[1]][0]];setStatus('Mavi halkalı sırayı al.');render();return}
+  if(!chain&&sel!==nx[0]){hintOn=[nx[0]];setStatus('Mavi halkalı taşla başla.')}else{hintOn=[nx[1]];setStatus('Mavi halkalı noktaya git.')}
+  render();if(chain){$('endTurn').classList.add('hidden');$('status').classList.remove('hidden')}}
+
+/* rules diagrams */
+document.querySelectorAll('.dg').forEach(d=>{const[a,b]=d.dataset.d.split('|');
+  const mk=s=>{let h=`<svg viewBox="0 0 ${s.length*30} 34"><line x1="15" y1="17" x2="${s.length*30-15}" y2="17" stroke="#c9a46a" stroke-width="3"/>`;
+    [...s].forEach((ch,k)=>{const x=15+k*30;
+      if(ch==='.')h+=`<circle cx="${x}" cy="17" r="4" fill="#c9a46a"/>`;
+      else if(ch==='W')h+=`<circle cx="${x}" cy="17" r="11" fill="#f4ead2" stroke="#a68a5a" stroke-width="2"/>`;
+      else if(ch==='B')h+=`<circle cx="${x}" cy="17" r="11" fill="#2a1a14" stroke="#000" stroke-width="1.5"/>`;
+      else if(ch==='X')h+=`<circle cx="${x}" cy="17" r="11" fill="none" stroke="#e74c3c" stroke-width="2.5" stroke-dasharray="4 3"/><path d="M${x-5} 12l10 10M${x+5} 12l-10 10" stroke="#e74c3c" stroke-width="2.5" stroke-linecap="round"/>`});
+    return h+'</svg>'};
+  d.innerHTML=mk(a)+'<i>→</i>'+mk(b)});
+
+/* settings & panels */
+function open(id){closeAll();$(id).classList.remove('hidden')}
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
+const SPK='<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>';
+const VIB='<svg viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="18" rx="2"/><path d="M4 8v8M20 8v8"/></svg>';
+function paintSet(){const s=$('sSound'),v=$('sVib');
+  s.innerHTML=SPK+(muted?'KAPALI':'AÇIK');s.classList.toggle('off',muted);
+  v.innerHTML=VIB+(vib?'AÇIK':'KAPALI');v.classList.toggle('off',!vib)}
+$('sSound').onclick=()=>{muted=!muted;store('fz_mute',muted?'1':'0');paintSet();sTap()};
+$('sVib').onclick=()=>{vib=!vib;store('fz_vib',vib?'1':'0');paintSet();buzz(30)};
+$('sRules').onclick=()=>open('ovRules');
+$('sAbout').onclick=()=>open('ovAbout');
+function openLevels(){const g=$('lvgrid');g.innerHTML='';LEVELS.forEach((_,i)=>{const b=document.createElement('button');b.textContent=i+1;
+  if(progress[i])b.classList.add('done');if(i===li)b.classList.add('cur');b.onclick=()=>load(i);g.appendChild(b)});open('ovLevels')}
+$('sLevels').onclick=openLevels;
+$('sResetProg').onclick=()=>open('ovConfirm');
+$('cNo').onclick=()=>open('ovSet');
+$('cYes').onclick=()=>{progress={};save();load(0)};
+$('bSet').onclick=()=>{paintSet();open('ovSet')};
+$('bBack').onclick=openLevels;
+$('bUndo').onclick=undo;$('bHint').onclick=hint;
+$('bReset').onclick=()=>{if(!busy)load(li)};
+$('endTurn').onclick=()=>{if(!busy&&chain&&!pending){$('endTurn').classList.remove('glow');endTurn()}};
+$('wNext').onclick=()=>load(li<LEVELS.length-1?li+1:0);
+$('wAgain').onclick=()=>load(li);$('wHome').onclick=openLevels;
+$('fAgain').onclick=()=>load(li);$('fHome').onclick=openLevels;
+$('fUndo').onclick=()=>{closeAll();undo()};
+let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(build,150)});
+let start=0;for(let i=0;i<LEVELS.length;i++)if(!progress[i]){start=i;break}
+load(start);
+let seen=false;try{seen=localStorage.getItem('fz_rules')==='1'}catch(e){}
+if(!seen){open('ovRules');store('fz_rules','1')}
+window.FZ={tap,load,endTurn,hint,get L(){return L},get chain(){return chain},get pending(){return pending},get busy(){return busy},get progress(){return progress},set progress(v){progress=v}};
+}
+</script>
+</body></html>
