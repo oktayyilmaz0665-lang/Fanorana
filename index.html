@@ -39,6 +39,9 @@ header .sp{flex:1}
 .rb{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:3px solid #a8703f;background:radial-gradient(circle at 40% 30%,#93603a,#6b3e20 70%);box-shadow:inset 0 2px 0 rgba(255,220,170,.3),0 4px 0 #3b2212,0 8px 14px rgba(0,0,0,.35);padding:0}
 .rb svg{width:30px;height:30px;fill:none;stroke:#fde7b8;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .rb.red{background:radial-gradient(circle at 40% 30%,#d2553f,#a3301f 70%);border-color:#e0806a}
+#bHint{position:relative}
+#hBadge{position:absolute;top:-6px;right:-6px;min-width:26px;height:26px;padding:0 6px;border-radius:13px;background:#d2402d;border:2px solid #ffe0d6;color:#fff;font:800 14px/22px "Baloo 2",system-ui,sans-serif;text-align:center;box-shadow:0 2px 0 #5a1d12}
+#hBadge.zero{background:#6e3c1b;border-color:#c48a50}
 .rb.green{background:radial-gradient(circle at 40% 30%,#8fbf3f,#5f9128 70%);border-color:#b9dc6a}
 .hintc{animation:pulse .7s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 #endTurn.glow{animation:pulse .7s ease-in-out infinite}
@@ -132,7 +135,7 @@ header .sp{flex:1}
     <button class="rb" id="bSet" aria-label="Ayarlar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></button>
     <button class="rb blue" id="bUndo" aria-label="Geri al"><svg viewBox="0 0 24 24"><path d="M9 7H5V3"/><path d="M5.5 7.5A8 8 0 1 1 4.6 14"/></svg></button>
     <button class="rb" id="bReset" aria-label="Tekrar"><svg viewBox="0 0 24 24"><path d="M20 8a8.5 8.5 0 0 0-15-2M4 16a8.5 8.5 0 0 0 15 2"/><path d="M5 2.5V6.5h4M19 21.5v-4h-4"/></svg></button>
-    <button class="rb green" id="bHint" aria-label="İpucu"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21.5h4"/><path d="M12 2.5a6.5 6.5 0 0 0-3.8 11.8c.6.5.8 1.1.8 1.7h6c0-.6.2-1.2.8-1.7A6.5 6.5 0 0 0 12 2.5z"/></svg></button>
+    <button class="rb green" id="bHint" aria-label="İpucu"><span id="hBadge">0</span><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21.5h4"/><path d="M12 2.5a6.5 6.5 0 0 0-3.8 11.8c.6.5.8 1.1.8 1.7h6c0-.6.2-1.2.8-1.7A6.5 6.5 0 0 0 12 2.5z"/></svg></button>
   </nav>
 </div>
 
@@ -179,7 +182,7 @@ header .sp{flex:1}
 <div id="ovHint" class="ov hidden"><div class="mod">
   <div class="plq">İpucu</div><button class="x" data-close>✕</button>
   <div class="inner"><div class="ws" id="hTxt" style="font-size:16px;line-height:1.45"></div></div>
-  <div class="row3"><button class="go" id="hNo" style="background:linear-gradient(180deg,#9a6236,#73431f);border-color:#c48a50;box-shadow:0 4px 0 #3b2212">Vazgeç</button><button class="go" id="hYes"></button></div>
+  <div class="row3"><button class="go" id="hNo">Tamam</button></div>
 </div></div>
 
 <div id="ovRules" class="ov hidden"><div class="mod">
@@ -206,7 +209,7 @@ header .sp{flex:1}
     <h4>7. Turlar</h4>
     <p>Her hamle taş almak zorundadır: Taşlar yalnızca altın noktalara gidebilir. Bir turda yalnızca ilk oynattığın taş hareket eder. Yeni turda istediğin beyazı seçebilirsin.</p>
     <h4>İşaretler</h4>
-    <ul><li><b>Altın nokta:</b> taş aldıran hamle.</li><li><b>Kırmızı iz:</b> bu tur geçtiğin yol.</li><li><b>Yeşil ampul:</b> takılırsan bir sonraki doğru adımı mavi halkayla gösterir. Bir bölümün ipuçlarını açmak 50 yıldız tutar.</li></ul>
+    <ul><li><b>Altın nokta:</b> taş aldıran hamle.</li><li><b>Kırmızı iz:</b> bu tur geçtiğin yol.</li><li><b>Yeşil ampul:</b> takılırsan bir sonraki doğru adımı mavi halkayla gösterir. Her ipucu 5 yıldız tutar; ampulün üstündeki sayı kaç ipucu alabileceğini gösterir.</li></ul>
     <h4>Yıldız</h4>
     <p>Her yeni bölüm 1 yıldız, zor bölümler 3 yıldız kazandırır.</p>
   </div>
@@ -298,9 +301,9 @@ const $=id=>document.getElementById(id);
 const svg=$('board');const NS='http://www.w3.org/2000/svg';
 let li=0,L,pieces,turnsLeft,chain,sel,pending,hist,busy=false,steps,turnCaps,hintOn=null;
 let progress={};try{progress=JSON.parse(localStorage.getItem('fzs_prog')||'{}')}catch(e){}
-const HINT_COST=50;let stars=0,hintLv={},chests={},hardSeen={};try{const v=localStorage.getItem('fzs_stars');if(v!==null)stars=+v||0;hintLv=JSON.parse(localStorage.getItem('fzs_hintlv')||'{}');chests=JSON.parse(localStorage.getItem('fzs_chests')||'{}');hardSeen=JSON.parse(localStorage.getItem('fzs_hardseen')||'{}')}catch(e){}
+const HINT_COST=5;let stars=0,hintLv={},chests={},hardSeen={};try{const v=localStorage.getItem('fzs_stars');if(v!==null)stars=+v||0;hintLv=JSON.parse(localStorage.getItem('fzs_hintlv')||'{}');chests=JSON.parse(localStorage.getItem('fzs_chests')||'{}');hardSeen=JSON.parse(localStorage.getItem('fzs_hardseen')||'{}')}catch(e){}
 function saveEco(){store('fzs_stars',String(stars));store('fzs_hintlv',JSON.stringify(hintLv));store('fzs_chests',JSON.stringify(chests))}
-function paintStars(pop){$('starN').textContent=stars;if(pop){const e=$('stars');e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}}
+function paintStars(pop){$('starN').textContent=stars;const hb=$('hBadge');if(hb){const n=Math.floor(stars/HINT_COST);hb.textContent=n;hb.classList.toggle('zero',n===0)}if(pop){const e=$('stars');e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}}
 let muted=false,vib=true;try{muted=localStorage.getItem('fzs_mute')==='1';vib=localStorage.getItem('fzs_vib')!=='0'}catch(e){}
 function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function save(){store('fzs_prog',JSON.stringify(progress))}
@@ -492,7 +495,7 @@ function hint(){if(busy)return;const plan=currentPlan();
   const nx=plan[0];
   if(nx==='END'){$('endTurn').classList.add('glow');return}
   if(nx[0]==='choose'){hintOn=[pending.o[nx[1]][0]];render();return}
-  if(!chain&&sel!==nx[0]){hintOn=[nx[0]]}else{hintOn=[nx[1]]}
+  if(!chain){sel=nx[0];hintOn=[nx[0],nx[1]]}else{hintOn=[nx[1]]}
   render();if(chain){$('endTurn').classList.add('hidden');$('status').classList.remove('hidden')}}
 
 /* rules diagrams */
@@ -538,12 +541,14 @@ $('cYes').onclick=()=>{progress={};save();stars=0;hintLv={};chests={};hardSeen={
 $('bSet').onclick=()=>{paintSet();open('ovSet')};
 $('bBack').onclick=openLevels;
 $('bUndo').onclick=undo;
-$('bHint').onclick=()=>{if(busy)return;if(li<2||hintLv[li]){hint();return}
-  if(stars>=HINT_COST){$('hTxt').innerHTML=`Bu bölümün ipuçlarını <b>${HINT_COST} yıldız</b> karşılığında açmak ister misin? Açınca bölüm boyunca istediğin kadar ipucu alabilirsin.`;$('hYes').textContent=`Aç (${HINT_COST} ★)`;$('hYes').classList.remove('hidden');}
-  else{$('hTxt').innerHTML=`İpucu için <b>${HINT_COST} yıldız</b> gerekiyor, sende ${stars} var. Yeni bölümler bitirerek yıldız kazanabilirsin.`;$('hYes').classList.add('hidden');}
-  open('ovHint')};
+$('bHint').onclick=()=>{if(busy)return;
+  if(li<2){hint();return}
+  const before=JSON.stringify(hintOn)+$('endTurn').classList.contains('glow');
+  if(stars<HINT_COST){$('hTxt').innerHTML=`Her ipucu <b>${HINT_COST} yıldız</b>. Sende ${stars} yıldız var. Yeni bölümler bitirerek yıldız kazanabilirsin.`;open('ovHint');return}
+  hint();
+  const after=JSON.stringify(hintOn)+$('endTurn').classList.contains('glow');
+  if((hintOn||$('endTurn').classList.contains('glow'))&&after!==before){stars-=HINT_COST;saveEco();paintStars(true)}};
 $('hNo').onclick=closeAll;
-$('hYes').onclick=()=>{if(stars<HINT_COST)return;stars-=HINT_COST;hintLv[li]=1;saveEco();paintStars(true);closeAll();hint()};
 $('bReset').onclick=()=>{if(!busy)load(li)};
 $('endTurn').onclick=()=>{if(!busy&&chain&&!pending&&turnsLeft>1){$('endTurn').classList.remove('glow');endTurn()}};
 $('wNext').onclick=()=>load(li<LEVELS.length-1?li+1:0);
