@@ -288,7 +288,7 @@ const $=id=>document.getElementById(id);
 const svg=$('board');const NS='http://www.w3.org/2000/svg';
 let li=0,L,pieces,turnsLeft,chain,sel,pending,hist,busy=false,steps,turnCaps,hintOn=null;
 let progress={};try{progress=JSON.parse(localStorage.getItem('fz_prog')||'{}')}catch(e){}
-const HINT_COST=50;let stars=3,hintLv={},chests={},hardSeen={};try{const v=localStorage.getItem('fz_stars');if(v!==null)stars=+v||0;hintLv=JSON.parse(localStorage.getItem('fz_hintlv')||'{}');chests=JSON.parse(localStorage.getItem('fz_chests')||'{}');hardSeen=JSON.parse(localStorage.getItem('fz_hardseen')||'{}')}catch(e){}
+const HINT_COST=50;let stars=0,hintLv={},chests={},hardSeen={};try{const v=localStorage.getItem('fz_stars');if(v!==null)stars=+v||0;hintLv=JSON.parse(localStorage.getItem('fz_hintlv')||'{}');chests=JSON.parse(localStorage.getItem('fz_chests')||'{}');hardSeen=JSON.parse(localStorage.getItem('fz_hardseen')||'{}')}catch(e){}
 function saveEco(){store('fz_stars',String(stars));store('fz_hintlv',JSON.stringify(hintLv));store('fz_chests',JSON.stringify(chests))}
 function paintStars(pop){$('starN').textContent=stars;if(pop){const e=$('stars');e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}}
 let muted=false,vib=true;try{muted=localStorage.getItem('fz_mute')==='1';vib=localStorage.getItem('fz_vib')!=='0'}catch(e){}
@@ -440,10 +440,12 @@ function afterCapture(){
   if(!curOptions(c,chain.pos).length){endTurn('Zincir koptu: taş aldıran hamle kalmadı.');return}
   setStatus('');render();
 }
+function anyCapture(){const c=cellsOf();for(let p=0;p<c.length;p++)if(c[p]===1&&options(L.W,L.H,c,p,null).some(o=>o.app.length||o.wd.length))return true;return false}
 function endTurn(reason){
   turnsLeft--;chain=null;sel=null;pending=null;steps=[];turnCaps=0;
   const c=cellsOf();if(c.indexOf(2)<0){win();return}
   if(turnsLeft<=0){render();setStatus('');busy=true;setTimeout(()=>{busy=false;fail(reason)},600);return}
+  if(!anyCapture()){render();setStatus('');busy=true;setTimeout(()=>{busy=false;fail()},600);return}
   render();const t=L.turns-turnsLeft+1;
   banner(t+'. TUR','Yeni bir taş seçebilirsin.');
   [523,784].forEach((f,i)=>tone(f,.25,'triangle',.13,i*.12));
@@ -511,7 +513,7 @@ function openLevels(){const g=$('lvgrid');g.innerHTML='';LEVELS.forEach((_,i)=>{
 $('sLevels').onclick=openLevels;
 $('sResetProg').onclick=()=>open('ovConfirm');
 $('cNo').onclick=()=>open('ovSet');
-$('cYes').onclick=()=>{progress={};save();stars=3;hintLv={};chests={};hardSeen={};store('fz_hardseen','{}');saveEco();load(0)};
+$('cYes').onclick=()=>{progress={};save();stars=0;hintLv={};chests={};hardSeen={};store('fz_hardseen','{}');saveEco();load(0)};
 $('bSet').onclick=()=>{paintSet();open('ovSet')};
 $('bBack').onclick=openLevels;
 $('bUndo').onclick=undo;
