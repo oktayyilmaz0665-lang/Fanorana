@@ -2,6 +2,7 @@
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Fanorona Zincir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
 <meta name="claude:search" content="Madagaskar'ın geleneksel Fanorona oyununun yaklaşma ve uzaklaşma ile yeme kuralına dayanan tek kişilik zincir bulmacası. Oyuncu beyaz taşı çizgiler boyunca kaydırıp siyah taş sıralarını yakalar ve aynı taşla zincirleme devam ederek tahtayı temizlemeye çalışır. Ahşap görünümlü tahta ve paneller, 15 bölüm, kurallar ekranı ve ayarlar. Mantık bulmacası, soyut strateji oyunu.">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
@@ -87,29 +88,9 @@ header .sp{flex:1}
 .ws{text-align:center;font-size:14px;color:#e8c995;margin-bottom:4px}
 .row3{display:flex;align-items:center;gap:12px;margin-top:16px}
 .go{flex:1;height:58px;border-radius:30px;font-size:22px;font-weight:800;color:#fff;border:3px solid #b9dc6a;background:linear-gradient(180deg,#8fbf3f,#5f9128);box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 4px 0 #3c5c17}
-#lemur{height:180px}
-#lemur #lmBody{animation:lbounce .7s ease-in-out infinite;transform-origin:150px 190px}
-#lemur #lmTail{animation:ltail 1.1s ease-in-out infinite;transform-origin:176px 168px}
-#lemur #lmArm{animation:larm .55s ease-in-out infinite alternate;transform-origin:178px 130px}
-@keyframes lbounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@keyframes ltail{0%,100%{transform:rotate(0)}50%{transform:rotate(-9deg)}}
-@keyframes larm{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
-#wGain{display:flex;align-items:center;justify-content:center;gap:6px;margin:6px auto 2px;background:rgba(0,0,0,.25);border-radius:20px;padding:5px 14px;width:max-content;font-size:20px;font-weight:900;color:#ffd45e}
-#wGain svg{width:24px;height:24px}
-#wGain.none{display:none}
-#chestRow{margin-top:10px}
-#chestTxt{text-align:center;font-size:15px;font-weight:800;color:#f6c879;margin-bottom:6px}
-#chestTxt b{color:#8fd14f}
-.cbar{display:flex;align-items:center;gap:6px}
-.segs{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:#3b1f0c;border:3px solid #a8703f;border-radius:12px;padding:4px}
-.segs i{height:14px;border-radius:5px;background:#6e3c1b}
-.segs i.on{background:linear-gradient(180deg,#a5d65a,#6aa22c)}
-.segs i.new{animation:segin .6s .4s both}
-@keyframes segin{from{background:#6e3c1b;transform:scaleY(.4)}to{transform:scaleY(1)}}
-#chest{width:52px;height:46px;flex:none}
-#chest.open #lid{animation:lidopen .6s .5s both;transform-origin:6px 26px}
-#chest.open{animation:bump .6s .4s}
-@keyframes lidopen{to{transform:rotate(-38deg) translate(-2px,-4px)}}
+.mod.win{max-width:330px;padding:24px 16px 16px}
+.wdone{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:32px;line-height:1.1;text-align:center;color:#ffe08a;text-shadow:0 3px 0 #5a2f14,0 0 18px rgba(255,210,80,.35);padding:10px 4px 2px}
+.go{font-family:"Baloo 2",system-ui,sans-serif}
 /* rules */
 .rules{max-height:62vh;overflow-y:auto;font-size:15px;line-height:1.45;color:#f6e3c0;padding-right:4px}
 .rules h4{margin:14px 0 4px;color:#ffd45e;font-size:16px}
@@ -146,41 +127,8 @@ header .sp{flex:1}
 
 <div id="hard"><div class="hbox"><svg viewBox="0 0 64 56" aria-hidden="true"><path d="M32 4 L61 52 H3 Z" fill="#ffd23f" stroke="#3a0705" stroke-width="4" stroke-linejoin="round"/><path d="M32 20v16" stroke="#3a0705" stroke-width="6" stroke-linecap="round"/><circle cx="32" cy="44" r="3.6" fill="#3a0705"/></svg><b>ZOR BÖLÜM</b></div></div>
 
-<div id="ovWin" class="ov hidden"><div class="mod">
-  <div class="plq" id="wTitle">HARİKA!</div>
-  <div class="inner">
-    <svg class="emb" id="lemur" viewBox="0 0 300 200" aria-hidden="true">
-  <defs><radialGradient id="lst" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fffdf6"/><stop offset=".6" stop-color="#efe3c8"/><stop offset="1" stop-color="#bfa77c"/></radialGradient></defs>
-  <g class="twk" fill="#ffe27a"><circle cx="40" cy="40" r="4"/><circle cx="262" cy="30" r="5" style="animation-delay:.5s"/><circle cx="270" cy="150" r="3.5" style="animation-delay:.9s"/><circle cx="30" cy="150" r="4" style="animation-delay:.3s"/></g>
-  <g id="lmBody">
-   <g id="lmTail"><path d="M176 168 C232 168 262 128 246 84 C236 56 206 58 212 84" fill="none" stroke="#f4f1ea" stroke-width="20" stroke-linecap="round"/>
-    <path d="M176 168 C232 168 262 128 246 84 C236 56 206 58 212 84" fill="none" stroke="#1d1a18" stroke-width="20" stroke-linecap="round" stroke-dasharray="13 13"/></g>
-   <ellipse cx="150" cy="150" rx="38" ry="40" fill="#8d8a86"/>
-   <ellipse cx="150" cy="158" rx="24" ry="28" fill="#e9e4da"/>
-   <path d="M120 176 q-6 16 6 18 h12 q4-8-4-14z M180 176 q6 16-6 18 h-12 q-4-8 4-14z" fill="#3b3734"/>
-   <path d="M122 132 Q100 140 104 160" stroke="#8d8a86" stroke-width="15" fill="none" stroke-linecap="round"/><circle cx="104" cy="162" r="8" fill="#3b3734"/>
-   <g id="lmArm"><path d="M178 130 Q198 110 196 82" stroke="#8d8a86" stroke-width="15" fill="none" stroke-linecap="round"/><circle cx="196" cy="78" r="8" fill="#3b3734"/>
-    <circle cx="198" cy="58" r="17" fill="url(#lst)" stroke="#a68a5a" stroke-width="2.5"/><circle cx="198" cy="58" r="8" fill="none" stroke="#c9b48a" stroke-width="2"/></g>
-   <path d="M122 60 L114 34 L136 50Z" fill="#8d8a86"/><path d="M178 60 L186 34 L164 50Z" fill="#8d8a86"/>
-   <path d="M120 54 L117 40 L130 51Z M180 54 L183 40 L170 51Z" fill="#f4f1ea"/>
-   <circle cx="150" cy="82" r="36" fill="#8d8a86"/>
-   <path d="M118 84 Q122 58 150 56 Q178 58 182 84 Q176 112 150 116 Q124 112 118 84Z" fill="#f4f1ea"/>
-   <ellipse cx="136" cy="82" rx="11" ry="13" fill="#1d1a18" transform="rotate(-18 136 82)"/>
-   <ellipse cx="164" cy="82" rx="11" ry="13" fill="#1d1a18" transform="rotate(18 164 82)"/>
-   <circle cx="137" cy="81" r="6.5" fill="#ff9d1c"/><circle cx="163" cy="81" r="6.5" fill="#ff9d1c"/>
-   <circle cx="138" cy="81" r="3" fill="#1d1a18"/><circle cx="162" cy="81" r="3" fill="#1d1a18"/>
-   <circle cx="139.5" cy="79" r="1.3" fill="#fff"/><circle cx="163.5" cy="79" r="1.3" fill="#fff"/>
-   <path d="M150 92 L150 104" stroke="#1d1a18" stroke-width="5" stroke-linecap="round"/>
-   <path d="M143 96 L157 96 L150 104Z" fill="#1d1a18"/>
-   <path d="M140 106 Q150 114 160 106" stroke="#1d1a18" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-  </g>
-</svg>
-    <div class="wt" id="wText">Bölüm 1 tamamlandı!</div>
-    <div class="ws" id="wSub"></div>
-    <div id="wGain"><svg viewBox="0 0 24 24"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17l-5.7 3.1 1.2-6.4L2.8 9.3l6.4-.8z" fill="#ffd23f" stroke="#a86d10" stroke-width="1.4" stroke-linejoin="round"/></svg><span id="wGainT">+1</span></div>
-    <div id="chestRow"><div id="chestTxt"></div><div class="cbar"><div class="segs" id="segs"></div>
-      <svg id="chest" viewBox="0 0 64 56" aria-hidden="true"><rect x="6" y="24" width="52" height="28" rx="4" fill="#9a5a2a" stroke="#5a2f14" stroke-width="3"/><g id="lid"><path d="M6 26 Q6 8 32 8 Q58 8 58 26Z" fill="#b8733a" stroke="#5a2f14" stroke-width="3"/></g><rect x="27" y="22" width="10" height="14" rx="2" fill="#ffd23f" stroke="#5a2f14" stroke-width="2"/><path d="M6 36h52" stroke="#5a2f14" stroke-width="3"/></svg></div></div>
-  </div>
+<div id="ovWin" class="ov hidden"><div class="mod win">
+  <div class="wdone" id="wText">Bölüm tamamlandı!</div>
   <div class="row3">
     <button class="rb" id="wHome" aria-label="Bölümler"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></button>
     <button class="go" id="wNext">Devam</button>
@@ -248,9 +196,9 @@ header .sp{flex:1}
     <h4>7. Turlar</h4>
     <p>Her hamle taş almak zorundadır: Taşlar yalnızca altın noktalara gidebilir. Bir turda yalnızca ilk oynattığın taş hareket eder. Yeni turda istediğin beyazı seçebilirsin.</p>
     <h4>İşaretler</h4>
-    <ul><li><b>Altın nokta:</b> taş aldıran hamle.</li><li><b>Kırmızı iz:</b> bu tur geçtiğin yol.</li><li><b>Yeşil ampul:</b> takılırsan bir sonraki doğru adımı mavi halkayla gösterir. Bir bölümün ipuçlarını açmak 2 yıldız tutar.</li></ul>
-    <h4>Yıldız ve sandık</h4>
-    <p>Her yeni bölüm 1 yıldız, zor bölümler 3 yıldız kazandırır. Her 5 bölümde bir sandık açılır ve içinden 5 yıldız çıkar.</p>
+    <ul><li><b>Altın nokta:</b> taş aldıran hamle.</li><li><b>Kırmızı iz:</b> bu tur geçtiğin yol.</li><li><b>Yeşil ampul:</b> takılırsan bir sonraki doğru adımı mavi halkayla gösterir. Bir bölümün ipuçlarını açmak 50 yıldız tutar.</li></ul>
+    <h4>Yıldız</h4>
+    <p>Her yeni bölüm 1 yıldız, zor bölümler 3 yıldız kazandırır.</p>
   </div>
   <div class="row3"><button class="go" data-close>Anladım</button></div>
 </div></div>
@@ -341,7 +289,7 @@ const $=id=>document.getElementById(id);
 const svg=$('board');const NS='http://www.w3.org/2000/svg';
 let li=0,L,pieces,turnsLeft,chain,sel,pending,hist,busy=false,steps,turnCaps,hintOn=null;
 let progress={};try{progress=JSON.parse(localStorage.getItem('fz_prog')||'{}')}catch(e){}
-let stars=3,hintLv={},chests={};try{const v=localStorage.getItem('fz_stars');if(v!==null)stars=+v||0;hintLv=JSON.parse(localStorage.getItem('fz_hintlv')||'{}');chests=JSON.parse(localStorage.getItem('fz_chests')||'{}')}catch(e){}
+const HINT_COST=50;let stars=3,hintLv={},chests={},hardSeen={};try{const v=localStorage.getItem('fz_stars');if(v!==null)stars=+v||0;hintLv=JSON.parse(localStorage.getItem('fz_hintlv')||'{}');chests=JSON.parse(localStorage.getItem('fz_chests')||'{}');hardSeen=JSON.parse(localStorage.getItem('fz_hardseen')||'{}')}catch(e){}
 function saveEco(){store('fz_stars',String(stars));store('fz_hintlv',JSON.stringify(hintLv));store('fz_chests',JSON.stringify(chests))}
 function paintStars(pop){$('starN').textContent=stars;if(pop){const e=$('stars');e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}}
 let muted=false,vib=true;try{muted=localStorage.getItem('fz_mute')==='1';vib=localStorage.getItem('fz_vib')!=='0'}catch(e){}
@@ -374,7 +322,7 @@ function load(i){li=i;L=LEVELS[i];pieces=[];let id=0;
   turnsLeft=L.turns;chain=null;sel=null;pending=null;hist=[];steps=[];turnCaps=0;busy=false;hintOn=null;
   paintStars();$('lvN').textContent=i+1;$('lvl').classList.toggle('hardlv',!!L.hard);
   closeAll();$('banner').classList.remove('on');clearTimeout(hardT);$('hard').classList.remove('on');
-  build();render();setStatus(TUT[i]||'');if(L.hard)showHard();
+  build();render();setStatus(TUT[i]||'');if(L.hard&&!hardSeen[i]){hardSeen[i]=1;store('fz_hardseen',JSON.stringify(hardSeen));showHard()}
 }
 function setStatus(t){$('status').textContent=t||''}
 
@@ -504,24 +452,10 @@ function endTurn(reason){
   setStatus('');
 }
 const WT=['HARİKA!','BRAVO!','MÜKEMMEL!','ÇOK İYİ!'];
-const WMSG=['Hiçbir taş kaçamadı!','Zincir tamam!','Ustaca bir rota!','Lemur seninle gurur duyuyor!','Madagaskar ustaları gibi!'];
 function win(){busy=false;chain=null;render();sWin();buzz(40);
   const first=!progress[li];progress[li]=1;save();
-  let gain=first?(L.hard?3:1):0;
-  $('wTitle').textContent=L.hard?'ŞEYTANI YENDİN!':WT[li%WT.length];
-  $('wText').textContent=`Bölüm ${li+1} tamamlandı!`;
-  $('wSub').textContent=li===LEVELS.length-1?'Deneme sürümündeki bütün bölümleri bitirdin!':WMSG[li%WMSG.length];
-  // chest block of 5
-  const blk=Math.floor(li/5),inBlk=li%5;let done=0;for(let k=blk*5;k<blk*5+5&&k<LEVELS.length;k++)if(progress[k])done++;
-  const segs=$('segs');segs.innerHTML='';for(let k=0;k<5;k++){const e=document.createElement('i');if(k<done)e.className='on'+(first&&k===done-1?' new':'');segs.appendChild(e)}
-  const ch=$('chest');ch.classList.remove('open');
-  let chestGain=0;
-  if(done>=5&&!chests[blk]){chests[blk]=1;chestGain=5;ch.classList.add('open');$('chestTxt').innerHTML='Sandık açıldı! <b>+5 ★</b>';setTimeout(()=>tone(1047,.4,'triangle',.15),700);setTimeout(()=>tone(1319,.5,'triangle',.15),850)}
-  else if(done>=5){$('chestTxt').innerHTML='Bu sandık açıldı.'}
-  else{const left=5-done;$('chestTxt').innerHTML=`Sandığa yalnızca <b>${left}</b> bölüm kaldı!`}
-  stars+=gain+chestGain;saveEco();
-  $('wGain').classList.toggle('none',!gain);$('wGainT').textContent='+'+gain;
-  setTimeout(()=>paintStars(true),900);
+  if(first){stars+=L.hard?3:1;saveEco();setTimeout(()=>paintStars(true),500)}
+  $('wText').textContent='Bölüm tamamlandı!';
   $('wNext').textContent=li<LEVELS.length-1?'Devam':'Baştan oyna';
   setTimeout(()=>$('ovWin').classList.remove('hidden'),350)}
 function fail(reason){sFail();const n=cellsOf().filter(v=>v===2).length;
@@ -579,16 +513,16 @@ function openLevels(){const g=$('lvgrid');g.innerHTML='';LEVELS.forEach((_,i)=>{
 $('sLevels').onclick=openLevels;
 $('sResetProg').onclick=()=>open('ovConfirm');
 $('cNo').onclick=()=>open('ovSet');
-$('cYes').onclick=()=>{progress={};save();stars=3;hintLv={};chests={};saveEco();load(0)};
+$('cYes').onclick=()=>{progress={};save();stars=3;hintLv={};chests={};hardSeen={};store('fz_hardseen','{}');saveEco();load(0)};
 $('bSet').onclick=()=>{paintSet();open('ovSet')};
 $('bBack').onclick=openLevels;
 $('bUndo').onclick=undo;
 $('bHint').onclick=()=>{if(busy)return;if(li<2||hintLv[li]){hint();return}
-  if(stars>=2){$('hTxt').innerHTML='Bu bölümün ipuçlarını <b>2 yıldız</b> karşılığında açmak ister misin? Açınca bölüm boyunca istediğin kadar ipucu alabilirsin.';$('hYes').textContent='Aç (2 ★)';$('hYes').classList.remove('hidden');}
-  else{$('hTxt').innerHTML='Yeterli yıldızın yok. Yeni bölümler bitirerek ve sandıkları açarak yıldız kazanabilirsin.';$('hYes').classList.add('hidden');}
+  if(stars>=HINT_COST){$('hTxt').innerHTML=`Bu bölümün ipuçlarını <b>${HINT_COST} yıldız</b> karşılığında açmak ister misin? Açınca bölüm boyunca istediğin kadar ipucu alabilirsin.`;$('hYes').textContent=`Aç (${HINT_COST} ★)`;$('hYes').classList.remove('hidden');}
+  else{$('hTxt').innerHTML=`İpucu için <b>${HINT_COST} yıldız</b> gerekiyor, sende ${stars} var. Yeni bölümler bitirerek yıldız kazanabilirsin.`;$('hYes').classList.add('hidden');}
   open('ovHint')};
 $('hNo').onclick=closeAll;
-$('hYes').onclick=()=>{if(stars<2)return;stars-=2;hintLv[li]=1;saveEco();paintStars(true);closeAll();hint()};
+$('hYes').onclick=()=>{if(stars<HINT_COST)return;stars-=HINT_COST;hintLv[li]=1;saveEco();paintStars(true);closeAll();hint()};
 $('bReset').onclick=()=>{if(!busy)load(li)};
 $('endTurn').onclick=()=>{if(!busy&&chain&&!pending&&turnsLeft>1){$('endTurn').classList.remove('glow');endTurn()}};
 $('wNext').onclick=()=>load(li<LEVELS.length-1?li+1:0);
