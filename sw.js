@@ -1,5 +1,5 @@
 // Fanorona Zincir - offline support. Bump VERSION when files change.
-const VERSION = 'fz-v1.0.0';
+const VERSION = 'fz-v1.0.1';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './privacy.html'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
